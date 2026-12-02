@@ -1,0 +1,6 @@
+[
+  { "id": "fig", "no": "No. 01", "name": "Fig Leaf", "notes": "fig leaf, cedar, green tea", "paper": "#ece4d4", "ink": "#2a241d", "glass": [0.62, 0.7, 0.48], "wax": "#efe7d4" },
+  { "id": "bonfire", "no": "No. 02", "name": "Bonfire Tea", "notes": "black tea, smoke, birch tar", "paper": "#e9e2d6", "ink": "#231f1c", "glass": [0.5, 0.48, 0.46], "wax": "#eee8dc" },
+  { "id": "orange", "no": "No. 03", "name": "Orange Blossom", "notes": "neroli, honey, warm amber", "paper": "#efe5d2", "ink": "#2b2219", "glass": [0.86, 0.5, 0.17], "wax": "#f1e6cc" },
+  { "id": "linen", "no": "No. 04", "name": "Clean Linen", "notes": "cotton, white musk, iris", "paper": "#eeeae2", "ink": "#24221f", "glass": [0.95, 0.965, 0.95], "wax": "#f6f2ea" }
+]

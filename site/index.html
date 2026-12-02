@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Oakmoth · Hand-poured candles from London</title>
+<meta name="description" content="Small-batch soy candles in recycled glass, poured by hand in our London studio. Four scents, a refill for every jar, and a studio shop open on Saturdays.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oakmoth · Hand-poured candles">
+<meta property="og:description" content="Four scents, poured by hand in London. A refill for every jar.">
+<meta property="og:image" content="https://pagesbyalexa.com/preview/oakmoth/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efe8dd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1b17'/%3E%3Cpath d='M32 11c7 9 11 15 11 22a11 11 0 0 1-22 0c0-7 4-13 11-22z' fill='%23e9a04a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="font" type="font/woff2" href="/preview/oakmoth/fraunces-oakmoth.woff2" crossorigin>
+<style>
+/*FONTS*/
+@font-face { font-family: "Oakmoth Display"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/preview/oakmoth/fraunces-oakmoth.woff2) format("woff2"); }
+/* Oakmoth: warm paper, ink-black type and buttons, and the candle in 3D behind everything: the page is a
+   story the scroll moves through. Display: Fraunces. Text: Bricolage Grotesque. */
+:root {
+  --paper: #efe8dd; --paper-2: #f7f2ea; --sand: #e4dacb; --ink: #1f1b17; --ink-2: #5f564d; --line: rgba(31, 27, 23, .14);
+  --amber: #e9a04a; --night: #1c1714; --cream: #f3ece2;
+  --display: "Oakmoth Display", Georgia, serif; --sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1); --side: clamp(20px, 5vw, 76px); --head: 62px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 var(--side); }
+h1, h2, .display { font-family: var(--display); font-weight: 600; line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 4.3vw, 4.1rem); }
+.kicker { display: block; font-size: .74rem; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+.lede { max-width: 38ch; font-size: clamp(1rem, 1.25vw, 1.14rem); color: var(--ink-2); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--paper-2); font-weight: 600; font-size: .98rem; text-decoration: none; transition: transform .25s var(--ease), background .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: rgba(247, 242, 234, .5); color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(31, 27, 23, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.btn svg { width: 18px; height: 18px; }
+
+/* ---------- the 3D behind everything, and the jar you can touch ---------- */
+.stage { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; background: #e4d9ca; }
+/* the scrims behind the words reach past the screen's edges; that mustn't widen the page on a phone */
+main { overflow-x: hidden; overflow-x: clip; }
+.hit { position: fixed; z-index: 3; left: 0; top: 0; width: 0; height: 0; border-radius: 28px; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.hit.dragging { cursor: grabbing; }
+.tip { position: fixed; z-index: 3; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border-radius: 99px; background: rgba(247, 242, 234, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: .82rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .5s; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .5); }
+.tip.on { opacity: 1; }
+.tip svg { width: 16px; height: 16px; }
+.still { display: none; }
+.no-gl .stage, .no-gl .hit, .no-gl .tip { display: none; }
+.no-gl .still { display: block; width: 100%; max-width: 520px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 26px; margin-top: 28px; }
+
+/* ---------- bar and header ---------- */
+.bar { position: relative; z-index: 4; background: var(--ink); color: var(--cream); font-size: .8rem; text-align: center; padding: 8px var(--side); letter-spacing: .02em; }
+.bar .more { display: none; }
+.head { position: sticky; top: 0; z-index: 30; height: var(--head); background: rgba(239, 232, 221, .72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid transparent; transition: border-color .3s, background .6s; }
+.head.solid { border-color: var(--line); }
+.head.night { background: rgba(28, 23, 20, .72); color: var(--cream); border-color: rgba(243, 236, 226, .1); }
+.head .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.logo { font-weight: 700; font-size: 1.02rem; letter-spacing: .34em; margin-right: -.34em; text-decoration: none; }
+.nav { display: none; gap: 34px; font-size: .94rem; font-weight: 500; }
+.nav a { text-decoration: none; opacity: .78; transition: opacity .2s; }
+.nav a:hover { opacity: 1; }
+.cart { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 9px 0 15px; border-radius: 999px; background: var(--ink); color: var(--paper-2); font-size: .9rem; font-weight: 600; }
+.head.night .cart { background: var(--cream); color: var(--ink); }
+.cart svg { width: 17px; height: 17px; }
+.cart b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--paper-2); color: var(--ink); font-size: .78rem; }
+.head.night .cart b { background: var(--ink); color: var(--cream); }
+.cart.bump b { animation: bump .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bump { 40% { transform: scale(1.5); } }
+
+/* ---------- the story: chapters the 3D moves through ---------- */
+main { position: relative; z-index: 2; pointer-events: none; }
+.ch { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--head) + 24px) 0 40px; }
+.ch.tall { min-height: 115svh; }
+/* the first chapter fits the first screen, under the bar and the header */
+.ch.hero { min-height: calc(100svh - var(--head) - 34px); padding-top: 24px; }
+.ch.short { min-height: 88svh; }
+.panel { position: relative; max-width: 450px; pointer-events: auto; opacity: var(--p, 1); transform: translateY(calc((1 - var(--p, 1)) * 34px)); }
+.panel h2 { margin: 12px 0 16px; }
+.panel .lede + .btns, .panel .lede + .facts, .panel .lede + .nums { margin-top: 24px; }
+.dark .panel { color: var(--cream); }
+.dark .panel .kicker, .dark .panel .lede { color: rgba(243, 236, 226, .72); }
+.hero h1 { font-size: clamp(3rem, 6.2vw, 6.3rem); margin: 16px 0 20px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.hero h1 .ln span { display: inline-block; animation: rise 1.1s var(--ease) both; animation-delay: calc(1.05s + var(--i) * .1s); }
+.hero .btns { margin-top: 28px; }
+.fade { animation: fadeUp 1s var(--ease) both; animation-delay: calc(1.2s + var(--i, 0) * .1s); }
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
+.cue { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: .72rem; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); animation: fadeUp 1s 1.8s var(--ease) both; }
+.cue::after { content: ""; display: block; width: 1.5px; height: 30px; margin: 8px auto 0; background: currentColor; transform-origin: top; animation: cue 2s 2.4s ease-in-out infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* the text sits on a soft wash of paper (or of night), so it reads over the 3D */
+.panel::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px -60px -120px; background: radial-gradient(closest-side, rgba(239, 232, 221, .82), rgba(239, 232, 221, .5) 55%, transparent); pointer-events: none; }
+.dark .panel::before { background: radial-gradient(closest-side, rgba(24, 19, 16, .7), rgba(24, 19, 16, .35) 55%, transparent); }
+/* the light behind the first words comes up with them, not before (the room opens dark) */
+.hero .panel::before { animation: fadeIn 1.2s .9s var(--ease) both; }
+@keyframes fadeIn { from { opacity: 0; } }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+.price { font-weight: 650; font-size: 1.1rem; }
+.price small { display: block; font-weight: 450; font-size: .86rem; color: var(--ink-2); }
+.dark .price small { color: rgba(243, 236, 226, .6); }
+.add.done { background: #2f4b3a; }
+.dots { display: flex; gap: 8px; margin-top: 26px; }
+.dots button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1.5px rgba(31, 27, 23, .25); transition: transform .3s var(--ease); }
+.dots button[aria-current="true"] i { transform: scale(1.35); box-shadow: inset 0 0 0 1.5px rgba(31, 27, 23, .25), 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ink); }
+.facts { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.facts b { font-weight: 600; }
+.facts span { color: var(--ink-2); text-align: right; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+.nums b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: 1; }
+.nums span { font-size: .88rem; color: var(--ink-2); }
+.care { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 22px; }
+.care li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; color: rgba(243, 236, 226, .8); font-size: .96rem; }
+.care b { font-family: var(--display); font-weight: 600; color: var(--amber); }
+.quote { margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: rgba(243, 236, 226, .08); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.quote p { font-family: var(--display); font-weight: 600; font-size: 1.18rem; line-height: 1.25; }
+.quote span { display: block; margin-top: 8px; font-size: .84rem; color: rgba(243, 236, 226, .6); }
+
+/* ---------- visit and footer: on paper, in front of the 3D ---------- */
+.visit { position: relative; z-index: 2; padding: clamp(70px, 10vw, 130px) 0; background: var(--paper); }
+.visit .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.visit h2 { margin-top: 14px; }
+.visit-card { padding: clamp(24px, 3vw, 36px); border-radius: 26px; background: var(--paper-2); box-shadow: 0 30px 60px -45px rgba(31, 27, 23, .5); }
+.visit-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
+.hours { list-style: none; padding: 0; margin: 18px 0 24px; border-top: 1px solid var(--line); }
+.hours li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.hours span:last-child { color: var(--ink-2); text-align: right; }
+.foot { position: relative; z-index: 2; padding: clamp(60px, 8vw, 100px) 0 34px; background: var(--ink); color: rgba(243, 236, 226, .72); font-size: .94rem; overflow: hidden; }
+.foot .big { display: block; font-weight: 700; font-size: clamp(3rem, 12.6vw, 11.5rem); letter-spacing: .2em; margin-right: -.2em; line-height: 1; color: var(--cream); white-space: nowrap; }
+.foot .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; margin-top: 50px; }
+.foot h3 { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--cream); margin-bottom: 10px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--cream); }
+.made { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 54px; padding-top: 22px; border-top: 1px solid rgba(243, 236, 226, .14); font-size: .85rem; }
+.made a { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); opacity: .85; transition: opacity .2s; }
+.made a:hover { opacity: 1; }
+.made svg { height: 24px; width: auto; }
+/* ---------- the basket ---------- */
+.shade { position: fixed; inset: 0; z-index: 40; background: rgba(31, 27, 23, .35); opacity: 0; pointer-events: none; transition: opacity .4s; }
+/* the basket slides in from the right, inside a tray that keeps it from widening the page while it's away */
+.tray { position: fixed; inset: 0; z-index: 41; overflow: hidden; pointer-events: none; }
+.drawer { position: absolute; pointer-events: auto; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); display: flex; flex-direction: column; background: var(--paper-2); box-shadow: -30px 0 60px -30px rgba(0, 0, 0, .35); transform: translateX(104%); transition: transform .55s var(--ease); }
+.open .shade { opacity: 1; pointer-events: auto; }
+.open .drawer { transform: none; }
+.drawer header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.drawer h2 { font-size: 1.9rem; }
+.lines { flex: 1; overflow: auto; padding: 6px 24px; }
+.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line img { width: 64px; height: 80px; object-fit: cover; border-radius: 10px; }
+.line h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
+.line small { color: var(--ink-2); }
+.qty { display: inline-flex; align-items: center; margin-top: 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: .9rem; }
+.qty button { width: 32px; height: 32px; font-size: 1.05rem; }
+.empty { padding: 28px 0; color: var(--ink-2); }
+.sum { display: grid; gap: 10px; padding: 20px 24px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.sum p { display: flex; justify-content: space-between; }
+.sum .free { font-size: .88rem; color: var(--ink-2); }
+.sum .btn { width: 100%; }
+.note { display: none !important; font-size: .88rem; color: var(--ink-2); text-align: center; }
+.note.on { display: block !important; }
+
+.flyer { position: fixed; z-index: 50; left: 0; top: 0; border-radius: 16px; object-fit: cover; pointer-events: none; transform-origin: 50% 50%; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .5); }
+
+/* ---------- screens taller than wide (phones, tablets held upright): the jar above, the words below ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .ch { align-items: flex-end; padding-bottom: max(26px, env(safe-area-inset-bottom)); }
+  .ch.tall { min-height: 108svh; }
+  .panel { max-width: 560px; }
+  .panel::before { inset: -90px -100vw -60px calc(-1 * var(--side)); background: linear-gradient(to top, rgba(239, 232, 221, .95) 30%, rgba(239, 232, 221, .72) 62%, transparent); border-radius: 0; }
+  .dark .panel::before { background: linear-gradient(to top, rgba(24, 19, 16, .9) 30%, rgba(24, 19, 16, .6) 62%, transparent); }
+  .hero .panel { margin-bottom: 40px; }
+  .hero h1 { font-size: clamp(2.7rem, 11.5vw, 5rem); }
+  h2 { font-size: clamp(2.1rem, 8.6vw, 3.6rem); }
+  .cue { display: none; }
+  .quote { margin-top: 18px; }
+}
+/* ---------- wide screens: the words on the left, the jar on the right ---------- */
+@media (min-aspect-ratio: 1/1) {
+  .nav { display: flex; }
+  .bar .more { display: inline; }
+  .panel { max-width: min(450px, 40vw); }
+  .visit .wrap { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+/* phones on their side and short laptops: everything a little smaller, so it fits the height */
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) {
+  .ch { padding-top: calc(var(--head) + 10px); padding-bottom: 16px; }
+  .hero h1 { font-size: clamp(2.4rem, 11vh, 4.6rem); margin: 10px 0 12px; }
+  h2 { font-size: clamp(1.9rem, 8.5vh, 3.2rem); }
+  .lede { font-size: .95rem; }
+  .btn { min-height: 44px; padding: 0 20px; }
+  .care, .quote, .dots { margin-top: 12px; }
+  .care li:nth-child(3), .facts li:nth-child(n + 3) { display: none; }
+  .cue { display: none; }
+}
+/* big screens: everything scales up a little, and the words get room */
+@media (min-width: 1700px) { html { font-size: 112.5%; } .wrap { max-width: 1900px; } .panel { max-width: min(40vw, 640px) !important; } .hero h1 { font-size: clamp(5rem, 5.4vw, 8rem); } h2 { font-size: clamp(3.6rem, 3.6vw, 5.4rem); } }
+@media (min-width: 2400px) { html { font-size: 131%; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+.arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(31, 27, 23, .22); }
+.arrow svg { width: 18px; height: 18px; }
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11zM9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-match" viewBox="0 0 24 24"><path d="M5 19.5 14.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.2 3c2 1.8 2.8 3.3 2.8 4.6a3.2 3.2 0 0 1-6.4 0c0-1.4 1.4-2.9 3.6-4.6z" fill="#e9a04a"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3.5 12h17M3.5 12l3.2-3.2M3.5 12l3.2 3.2M20.5 12l-3.2-3.2M20.5 12l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<div class="bar">Free delivery on orders over £50<span class="more"> · A refill for every jar, from £24</span></div>
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="logo" href="#top">OAKMOTH</a>
+    <nav class="nav" aria-label="Main"><a href="#fig">Shop</a><a href="#glass">Refills</a><a href="#pour">The studio</a><a href="#visit">Visit</a></nav>
+    <button class="cart" id="basket-btn" type="button" aria-label="Basket, 0 items"><svg aria-hidden="true"><use href="#i-bag"/></svg>Basket <b id="count">0</b></button>
+  </div>
+</header>
+<canvas class="stage" id="stage" aria-hidden="true"></canvas>
+<div class="hit" id="hit" role="button" tabindex="0" aria-label="The candle: tap it to light it or blow it out, drag it to turn it"></div>
+<span class="tip" id="tip" aria-hidden="true"><svg><use href="#i-match"/></svg><span>Tap the flame to blow it out</span></span>
+
+<main id="top">
+  <section class="ch hero" id="hero" data-story="0" aria-labelledby="hero-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker fade" style="--i:0">Hand-poured in London</span>
+      <h1 id="hero-title"><span class="ln"><span style="--i:0">Made for the</span></span><span class="ln"><span style="--i:1">slow hours.</span></span></h1>
+      <p class="lede fade" style="--i:1">Small-batch soy candles in recycled glass, poured by hand in our studio. Four scents, and a refill for every jar.</p>
+      <div class="btns fade" style="--i:2">
+        <a class="btn" href="#fig">Shop the scents</a>
+        <button class="btn ghost" id="light" type="button"><svg aria-hidden="true"><use href="#i-match"/></svg><span>Blow it out</span></button>
+      </div>
+      <img class="still" src="hero-lit.webp" alt="The Orange Blossom candle, lit, on a linen cloth" width="1080" height="1350" loading="lazy">
+    </div></div>
+    <span class="cue" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="ch scent" id="fig" data-story="1" aria-labelledby="fig-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">Four scents · No. 01</span>
+      <h2 id="fig-title">Fig Leaf</h2>
+      <p class="lede">Fig leaf, cedar and green tea. The garden after rain.</p>
+      <div class="buy"><p class="price">£34<small>220 g · about 50 hours</small></p><button class="btn add" data-add="fig" type="button"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Add to basket</span></button></div>
+      <div class="dots" role="group" aria-label="The four scents"><button type="button" data-go="fig" aria-current="true" style="--c:#9fb07a" aria-label="Fig Leaf"><i></i></button><button type="button" data-go="bonfire" style="--c:#8f8a84" aria-label="Bonfire Tea"><i></i></button><button type="button" data-go="orange" style="--c:#e08a2c" aria-label="Orange Blossom"><i></i></button><button type="button" data-go="linen" style="--c:#e7ebe4" aria-label="Clean Linen"><i></i></button></div>
+      <img class="still" src="fig.webp" alt="Fig Leaf: a candle in green glass, beside two figs" width="900" height="1125" loading="lazy">
+    </div></div>
+  </section>
+  <section class="ch scent" id="bonfire" data-story="2" aria-labelledby="bonfire-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The scents · No. 02</span>
+      <h2 id="bonfire-title">Bonfire Tea</h2>
+      <p class="lede">Black tea, woodsmoke and birch tar, for the first cold night.</p>
+      <div class="buy"><p class="price">£34<small>220 g · about 50 hours</small></p><button class="btn add" data-add="bonfire" type="button"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Add to basket</span></button></div>
+      <div class="dots" role="group" aria-label="The four scents"><button type="button" data-go="fig" style="--c:#9fb07a" aria-label="Fig Leaf"><i></i></button><button type="button" data-go="bonfire" aria-current="true" style="--c:#8f8a84" aria-label="Bonfire Tea"><i></i></button><button type="button" data-go="orange" style="--c:#e08a2c" aria-label="Orange Blossom"><i></i></button><button type="button" data-go="linen" style="--c:#e7ebe4" aria-label="Clean Linen"><i></i></button></div>
+      <img class="still" src="bonfire.webp" alt="Bonfire Tea: a candle in smoked glass, beside a birch log" width="900" height="1125" loading="lazy">
+    </div></div>
+  </section>
+  <section class="ch scent" id="orange" data-story="3" aria-labelledby="orange-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The scents · No. 03</span>
+      <h2 id="orange-title">Orange Blossom</h2>
+      <p class="lede">Neroli, honey and warm amber. Our first, and still our favourite.</p>
+      <div class="buy"><p class="price">£34<small>220 g · about 50 hours</small></p><button class="btn add" data-add="orange" type="button"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Add to basket</span></button></div>
+      <div class="dots" role="group" aria-label="The four scents"><button type="button" data-go="fig" style="--c:#9fb07a" aria-label="Fig Leaf"><i></i></button><button type="button" data-go="bonfire" style="--c:#8f8a84" aria-label="Bonfire Tea"><i></i></button><button type="button" data-go="orange" aria-current="true" style="--c:#e08a2c" aria-label="Orange Blossom"><i></i></button><button type="button" data-go="linen" style="--c:#e7ebe4" aria-label="Clean Linen"><i></i></button></div>
+      <img class="still" src="orange.webp" alt="Orange Blossom: a candle in amber glass, beside an orange" width="900" height="1125" loading="lazy">
+    </div></div>
+  </section>
+  <section class="ch scent" id="linen" data-story="4" aria-labelledby="linen-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The scents · No. 04</span>
+      <h2 id="linen-title">Clean Linen</h2>
+      <p class="lede">Cotton, white musk and iris, like sheets dried in the sun.</p>
+      <div class="buy"><p class="price">£34<small>220 g · about 50 hours</small></p><button class="btn add" data-add="linen" type="button"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Add to basket</span></button></div>
+      <div class="dots" role="group" aria-label="The four scents"><button type="button" data-go="fig" style="--c:#9fb07a" aria-label="Fig Leaf"><i></i></button><button type="button" data-go="bonfire" style="--c:#8f8a84" aria-label="Bonfire Tea"><i></i></button><button type="button" data-go="orange" style="--c:#e08a2c" aria-label="Orange Blossom"><i></i></button><button type="button" data-go="linen" aria-current="true" style="--c:#e7ebe4" aria-label="Clean Linen"><i></i></button></div>
+      <img class="still" src="linen.webp" alt="Clean Linen: a candle in clear glass, beside folded linen" width="900" height="1125" loading="lazy">
+    </div></div>
+  </section>
+
+  <section class="ch" id="glass" data-story="5" aria-labelledby="glass-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The glass</span>
+      <h2 id="glass-title">A jar worth keeping.</h2>
+      <p class="lede">Every jar is blown from recycled glass, so no two are quite the same: drag it round to see. When the wax runs out, bring it back and we'll fill it again.</p>
+      <ul class="facts"><li><b>Wax</b><span>220 g of soy wax</span></li><li><b>Wick</b><span>Cotton, trimmed by hand</span></li><li><b>Burns for</b><span>About 50 hours</span></li><li><b>Refill</b><span>£24, while you wait</span></li></ul>
+      <img class="still" src="turn/00.webp" alt="The Orange Blossom candle on its own" width="560" height="700" loading="lazy">
+    </div></div>
+  </section>
+
+  <section class="ch tall" id="pour" data-story="6" aria-labelledby="pour-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The studio</span>
+      <h2 id="pour-title">Poured on Tuesdays, ready two weeks later.</h2>
+      <p class="lede">We pour every candle by hand in a railway arch in east London, then let it rest for two weeks so it smells the way it should. The day we poured yours is written on the base.</p>
+      <div class="nums"><p><b>40</b><span>jars a pour</span></p><p><b>14</b><span>days to cure</span></p><p><b>4</b><span>scents, no more</span></p></div>
+      <img class="still" src="studio.webp" alt="Jars of wax setting on a wooden table" width="1080" height="1350" loading="lazy">
+    </div></div>
+  </section>
+
+  <section class="ch tall dark" id="evenings" data-story="7" aria-labelledby="eve-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">Evenings</span>
+      <h2 id="eve-title">Light one at seven.</h2>
+      <ul class="care">
+        <li><b>01</b>Trim the wick to 5 mm each time, for a calm flame and no soot on the glass.</li>
+        <li><b>02</b>Let the first burn reach the edge of the jar. It takes about two hours.</li>
+        <li><b>03</b>Keep it away from open windows, and never leave it alone.</li>
+      </ul>
+      <figure class="quote"><p>“Orange Blossom makes the whole flat smell like a holiday.”</p><span>Hannah, Walthamstow</span></figure>
+      <img class="still" src="night.webp" alt="Three of our candles lit in the evening" width="1080" height="1350" loading="lazy">
+    </div></div>
+  </section>
+
+  <section class="ch" id="set" data-story="8" aria-labelledby="set-title">
+    <div class="wrap"><div class="panel">
+      <span class="kicker">The set</span>
+      <h2 id="set-title">The four, in a box.</h2>
+      <p class="lede">One of each scent, in a box made to keep. The easiest present we know.</p>
+      <div class="buy"><p class="price">£120<small>save £16</small></p><button class="btn add" data-add="set" type="button"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Add the set</span></button></div>
+      <img class="still" src="collection.webp" alt="All four candles in a row" width="1500" height="844" loading="lazy">
+    </div></div>
+  </section>
+</main>
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Visit the studio</span>
+      <h2 id="visit-title">Come and smell them first.</h2>
+      <p class="lede" style="margin-top:18px">The studio shop opens on Saturdays. Bring your empty jar and we'll refill it while you have a look round.</p>
+    </div>
+    <div class="visit-card">
+      <h3>Arch 6, Saltmarsh Yard, London</h3>
+      <ul class="hours"><li><span>Saturday</span><span>10am – 4pm</span></li><li><span>Monday to Friday</span><span>Orders and refills by post</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
+      <div class="btns"><a class="btn" href="tel:+442079460458">Call 020 7946 0458</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="big" aria-hidden="true">OAKMOTH</span>
+    <div class="cols">
+      <div><h3>Shop</h3><ul><li><a href="#fig">The scents</a></li><li><a href="#set">The four, in a box</a></li><li><a href="#glass">Refills</a></li></ul></div>
+      <div><h3>Studio</h3><ul><li><a href="#pour">How we pour</a></li><li><a href="#visit">Saturdays at the arch</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#evenings">Candle care</a></li><li><a href="tel:+442079460458">020 7946 0458</a></li></ul></div>
+    </div>
+    <div class="made">
+      <span>© 2026 Oakmoth Candles</span>
+      <a href="https://pagesbyalexa.com/" aria-label="Website made by Pages by Alexa">Made by <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -64 334.32 72" role="img" aria-label="Pages by Alexa"><title>Pages by Alexa</title><g transform="translate(1.42 -67.11) scale(0.71)"><g class="brace-l"><path d="M17 14C8 14 8 20 8 30.400000000000002V48.0C8 53.0 3 55.0 1 55.0C3 55.0 8 57.0 8 62.0V79.6C8 90 8 96 17 96" fill="none" stroke="#f8f6f5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brace-r"><path d="M83 14C92 14 92 20 92 30.400000000000002V48.0C92 53.0 97 55.0 99 55.0C97 55.0 92 57.0 92 62.0V79.6C92 90 92 96 83 96" fill="none" stroke="#f8f6f5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(11 15) scale(.78)"><g class="ink-bob"><path class="ink-body" d="M50 8C50 8 80 42 80 63A30 30 0 0 1 20 63C20 42 50 8 50 8Z" fill="#d6336c" stroke="#f8f6f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56Q29 64 32 70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><g class="ink-eyes"><g class="ink-look"><ellipse cx="41" cy="62" rx="3.6" ry="4.6" fill="#261a24"/><ellipse cx="59" cy="62" rx="3.6" ry="4.6" fill="#261a24"/><circle cx="42.2" cy="60.4" r="1.25" fill="#fff"/><circle cx="60.2" cy="60.4" r="1.25" fill="#fff"/></g></g><ellipse cx="33" cy="71" rx="5.2" ry="3.2" fill="#f29bb8"/><ellipse cx="67" cy="71" rx="5.2" ry="3.2" fill="#f29bb8"/><path class="ink-smile" d="M45 70q5 5.5 10 0" fill="none" stroke="#261a24" stroke-width="3.4" stroke-linecap="round"/></g></g></g><path fill="#f8f6f5" d="M108.7 -31.23Q108.7 -29.02 107.57 -27.41Q106.44 -25.79 104.38 -24.91Q102.31 -24.02 99.5 -24.02Q97.63 -24.02 96.09 -24.41Q94.54 -24.8 93.38 -25.52L93.62 -27.03Q94.23 -26.61 94.95 -26.33Q95.66 -26.05 96.46 -25.9Q97.26 -25.76 98.13 -25.76Q99.69 -25.76 100.92 -26.4Q102.14 -27.05 102.84 -28.31Q103.53 -29.56 103.53 -31.37Q103.53 -33.46 102.71 -34.99Q101.88 -36.52 100.39 -37.37Q98.89 -38.22 96.87 -38.22H95.53V-18.94Q95.53 -18.57 95.73 -18.3Q95.93 -18.04 96.38 -17.97L97.86 -17.77Q98.28 -17.68 98.47 -17.48Q98.65 -17.27 98.65 -16.88Q98.65 -16.53 98.41 -16.31Q98.16 -16.1 97.63 -16.1H88.76Q88.23 -16.1 87.98 -16.31Q87.72 -16.53 87.72 -16.88Q87.72 -17.53 88.44 -17.75L89.42 -17.97Q89.83 -18.09 90.04 -18.33Q90.26 -18.57 90.26 -18.94V-37.06Q90.26 -37.44 90.04 -37.67Q89.83 -37.91 89.42 -38.03L88.44 -38.25Q87.72 -38.47 87.72 -39.12Q87.72 -39.49 87.98 -39.7Q88.23 -39.9 88.76 -39.9H97.01Q100.71 -39.9 103.33 -38.79Q105.95 -37.67 107.32 -35.71Q108.7 -33.75 108.7 -31.23ZM121.01 -18.26V-18.62L120.69 -18.68V-28.83Q120.69 -30.02 120.08 -30.68Q119.48 -31.33 118.37 -31.33Q117.37 -31.33 116.83 -30.91Q116.28 -30.48 116.28 -29.85V-28.36Q116.28 -27.34 115.6 -26.78Q114.92 -26.23 113.68 -26.23Q112.63 -26.23 112.08 -26.73Q111.54 -27.24 111.54 -28.1Q111.54 -29.17 112.42 -30.2Q113.31 -31.23 115.03 -31.9Q116.74 -32.57 119.26 -32.57Q122.39 -32.57 123.91 -31.31Q125.43 -30.04 125.43 -27.88V-19.04Q125.43 -18.57 125.63 -18.33Q125.82 -18.09 126.18 -18.09Q126.55 -18.09 126.74 -18.27Q126.93 -18.45 127.06 -18.63Q127.15 -18.75 127.25 -18.83Q127.35 -18.91 127.5 -18.91Q127.71 -18.91 127.81 -18.75Q127.91 -18.6 127.91 -18.34Q127.91 -17.77 127.51 -17.15Q127.11 -16.54 126.32 -16.11Q125.53 -15.68 124.34 -15.68Q122.83 -15.68 121.92 -16.36Q121.01 -17.05 121.01 -18.26ZM110.83 -19.65Q110.83 -21.78 112.72 -23.09Q114.62 -24.4 118.02 -24.4Q119.12 -24.4 120.02 -24.21Q120.91 -24.02 121.55 -23.7L121.18 -22.61Q120.6 -22.88 120 -23.04Q119.39 -23.19 118.7 -23.19Q117.29 -23.19 116.5 -22.47Q115.71 -21.74 115.71 -20.47Q115.71 -19.19 116.38 -18.51Q117.05 -17.83 118.12 -17.83Q119.04 -17.83 119.88 -18.25Q120.72 -18.67 121.3 -19.42L121.67 -18.45Q120.74 -17.12 119.17 -16.4Q117.59 -15.68 115.82 -15.68Q113.6 -15.68 112.21 -16.78Q110.83 -17.89 110.83 -19.65ZM140.56 -17.66Q138.2 -18 137.13 -18.27Q136.07 -18.53 135.8 -18.77Q135.53 -19.01 135.53 -19.26Q135.53 -19.53 135.75 -19.77Q135.97 -20.01 136.48 -20.23L136.12 -20.5Q134.44 -20.33 133.48 -19.88Q132.52 -19.43 132.12 -18.8Q131.72 -18.17 131.72 -17.46Q131.72 -16.64 132.2 -16.07Q132.69 -15.49 134.01 -15.04Q135.34 -14.59 137.89 -14.21Q139.96 -13.91 141.12 -13.56Q142.28 -13.21 142.74 -12.77Q143.19 -12.33 143.19 -11.73Q143.19 -10.98 142.72 -10.45Q142.24 -9.91 141.21 -9.63Q140.17 -9.35 138.45 -9.35Q135.46 -9.35 134.25 -10.24Q133.05 -11.14 133.05 -12.6Q133.05 -13.4 133.72 -14.03Q134.39 -14.67 135.66 -14.88L135.39 -15.39Q132.01 -14.98 130.7 -13.94Q129.39 -12.9 129.39 -11.56Q129.39 -10.47 130.17 -9.61Q130.95 -8.76 132.77 -8.26Q134.58 -7.77 137.65 -7.77Q142.4 -7.77 144.9 -9.26Q147.41 -10.75 147.41 -13.07Q147.41 -14.35 146.76 -15.25Q146.1 -16.15 144.6 -16.74Q143.09 -17.32 140.56 -17.66ZM140.95 -30.82 142.06 -30.67Q142.68 -31.91 143.09 -32.34Q143.5 -32.76 144.04 -32.76Q144.54 -32.76 144.82 -32.51Q145.1 -32.27 145.32 -31.94Q145.54 -31.62 145.85 -31.37Q146.15 -31.13 146.7 -31.13Q147.48 -31.13 147.94 -31.7Q148.4 -32.27 148.4 -33.2Q148.4 -34.26 147.72 -34.86Q147.04 -35.46 145.97 -35.46Q144.66 -35.46 143.49 -34.6Q142.33 -33.75 141.53 -32.01ZM146 -26.45Q146 -28.17 145.06 -29.56Q144.11 -30.94 142.37 -31.74Q140.63 -32.54 138.21 -32.54Q135.73 -32.54 133.87 -31.71Q132.01 -30.87 130.98 -29.39Q129.95 -27.9 129.95 -25.93Q129.95 -24.21 130.9 -22.82Q131.84 -21.44 133.59 -20.64Q135.34 -19.84 137.75 -19.84Q140.24 -19.84 142.1 -20.67Q143.96 -21.51 144.98 -22.99Q146 -24.48 146 -26.45ZM137.36 -31.09Q138.83 -31.2 139.76 -29.94Q140.7 -28.68 140.97 -26.3Q141.24 -23.97 140.62 -22.71Q140 -21.46 138.59 -21.35Q137.62 -21.3 136.87 -21.84Q136.12 -22.37 135.65 -23.47Q135.17 -24.57 134.98 -26.15Q134.81 -27.71 135.03 -28.78Q135.24 -29.85 135.83 -30.44Q136.43 -31.03 137.36 -31.09ZM164.99 -26.15Q164.99 -25.25 164.48 -24.76Q163.97 -24.28 162.98 -24.28H152.37V-25.57H159.33Q160.19 -25.57 160.19 -26.35Q160.19 -28.6 159.38 -29.76Q158.56 -30.92 157.19 -30.92Q156.13 -30.92 155.32 -30.28Q154.5 -29.63 154.04 -28.43Q153.58 -27.24 153.58 -25.54Q153.58 -22.25 155.12 -20.61Q156.66 -18.96 159.23 -18.96Q160.72 -18.96 161.85 -19.55Q162.98 -20.15 163.61 -21.25Q163.92 -21.59 164.1 -21.71Q164.27 -21.83 164.46 -21.83Q164.73 -21.83 164.85 -21.58Q164.97 -21.34 164.97 -21Q164.9 -19.57 163.95 -18.35Q163 -17.14 161.38 -16.41Q159.77 -15.68 157.68 -15.68Q155.21 -15.68 153.31 -16.69Q151.41 -17.7 150.33 -19.53Q149.25 -21.35 149.25 -23.8Q149.25 -26.37 150.28 -28.36Q151.3 -30.35 153.22 -31.47Q155.15 -32.59 157.81 -32.59Q160.09 -32.59 161.7 -31.77Q163.31 -30.94 164.15 -29.49Q164.99 -28.03 164.99 -26.15ZM174.17 -31.06Q173 -31.06 172.34 -30.47Q171.69 -29.89 171.69 -28.99Q171.69 -28.43 171.93 -27.97Q172.18 -27.52 172.88 -27.15Q173.57 -26.78 174.92 -26.45Q177.53 -25.91 178.96 -25.09Q180.39 -24.28 180.95 -23.21Q181.51 -22.15 181.51 -20.84Q181.51 -18.48 179.85 -17.08Q178.18 -15.68 175 -15.68Q173.88 -15.68 173.17 -15.87Q172.45 -16.07 171.99 -16.26Q171.53 -16.46 171.18 -16.46Q170.82 -16.46 170.59 -16.26Q170.36 -16.07 170.16 -15.87Q169.95 -15.68 169.61 -15.68Q169.31 -15.68 169.15 -15.85Q169 -16.02 168.86 -16.47L167.74 -19.89Q167.56 -20.49 167.63 -20.86Q167.71 -21.23 168.08 -21.39Q168.47 -21.52 168.76 -21.38Q169.05 -21.23 169.31 -20.84Q170.07 -19.52 170.94 -18.73Q171.81 -17.94 172.77 -17.58Q173.73 -17.22 174.73 -17.22Q176.19 -17.22 176.91 -17.82Q177.64 -18.41 177.64 -19.4Q177.64 -19.99 177.33 -20.48Q177.02 -20.96 176.19 -21.36Q175.36 -21.76 173.78 -22.12Q171.58 -22.59 170.28 -23.35Q168.98 -24.11 168.41 -25.18Q167.84 -26.25 167.84 -27.66Q167.84 -29.14 168.61 -30.24Q169.37 -31.35 170.73 -31.97Q172.09 -32.59 173.88 -32.59Q175.04 -32.59 175.73 -32.39Q176.43 -32.18 176.88 -31.97Q177.33 -31.76 177.7 -31.76Q178.11 -31.76 178.35 -31.97Q178.59 -32.18 178.81 -32.39Q179.03 -32.59 179.35 -32.59Q179.61 -32.59 179.79 -32.41Q179.97 -32.23 180.05 -31.79L180.88 -28.54Q181 -27.92 180.94 -27.56Q180.88 -27.2 180.49 -27.05Q180.12 -26.9 179.83 -27.08Q179.54 -27.27 179.25 -27.75Q178.2 -29.55 176.86 -30.3Q175.53 -31.06 174.17 -31.06Z"/><path fill="#d6336c" d="M195.96 -35.17Q196.34 -36.47 196.23 -36.97Q196.12 -37.47 195.69 -37.47Q195.45 -37.47 195.17 -37.32Q194.89 -37.18 194.48 -36.79Q194.16 -36.52 193.96 -36.46Q193.75 -36.4 193.55 -36.48Q193.33 -36.6 193.32 -36.93Q193.31 -37.25 193.57 -37.72Q194.02 -38.57 194.76 -39.21Q195.5 -39.85 196.46 -40.2Q197.42 -40.55 198.53 -40.55Q200.37 -40.55 200.81 -39.37Q201.25 -38.2 200.62 -36.09L197.49 -25.43L196.69 -25.38Q197.25 -27 198.13 -28.26Q199.01 -29.51 200.09 -30.39Q201.16 -31.26 202.37 -31.71Q203.58 -32.17 204.8 -32.17Q206.16 -32.17 207.11 -31.6Q208.07 -31.03 208.58 -29.96Q209.09 -28.88 209.07 -27.37Q209.07 -25.03 208.23 -22.92Q207.39 -20.81 205.97 -19.19Q204.55 -17.56 202.81 -16.63Q201.06 -15.69 199.24 -15.69Q197.25 -15.69 195.99 -16.72Q194.72 -17.75 194.86 -19.76L195.76 -19.19L193.63 -16.85Q193.11 -16.37 192.68 -16.16Q192.26 -15.95 191.88 -15.95Q191.46 -15.95 191.22 -16.19Q190.98 -16.44 190.96 -16.98Q190.95 -17.53 191.2 -18.45ZM202.56 -29.89Q201.78 -29.87 200.96 -29.22Q200.14 -28.58 199.39 -27.53Q198.63 -26.49 198.02 -25.19Q197.41 -23.89 197.05 -22.52Q196.69 -21.15 196.66 -19.91Q196.66 -18.7 197.2 -18.12Q197.73 -17.55 198.53 -17.55Q199.26 -17.55 200.07 -18.11Q200.88 -18.68 201.63 -19.68Q202.39 -20.67 202.99 -21.94Q203.6 -23.21 203.95 -24.63Q204.31 -26.05 204.31 -27.44Q204.33 -28.36 204.09 -28.89Q203.85 -29.43 203.45 -29.67Q203.05 -29.9 202.56 -29.89ZM221.19 -25.99Q222.36 -29.24 223.68 -30.75Q225 -32.25 226.56 -32.25Q227.5 -32.25 228.02 -31.68Q228.53 -31.11 228.53 -30.16Q228.53 -29.02 227.86 -28.26Q227.19 -27.49 226.02 -27Q225.34 -26.76 224.76 -26.42Q224.18 -26.08 223.66 -25.52Q223.13 -24.96 222.63 -24.07Q222.13 -23.19 221.6 -21.86L219.08 -15.51Q218.05 -12.63 216.67 -10.92Q215.29 -9.2 213.56 -8.45Q211.82 -7.7 209.72 -7.7Q207.71 -7.7 206.66 -8.52Q205.6 -9.33 205.6 -10.66Q205.6 -11.56 206.18 -12.22Q206.76 -12.87 207.68 -12.87Q208.32 -12.87 208.74 -12.55Q209.15 -12.22 209.47 -11.76Q209.78 -11.29 210.09 -10.82Q210.4 -10.35 210.78 -10.03Q211.16 -9.71 211.72 -9.71Q212.33 -9.71 212.87 -10.01Q213.4 -10.3 213.8 -10.86Q214.2 -11.41 214.43 -12.18Q214.66 -12.96 214.66 -13.91Q214.68 -14.6 214.64 -15.62Q214.59 -16.64 214.51 -17.89Q214.42 -19.13 214.31 -20.45Q214.2 -21.78 214.08 -23.08Q213.95 -24.38 213.81 -25.55Q213.68 -26.73 213.56 -27.63Q213.47 -28.41 213.24 -28.77Q213.01 -29.14 212.67 -29.14Q212.44 -29.14 212.19 -28.99Q211.94 -28.83 211.62 -28.41Q211.43 -28.17 211.26 -28.09Q211.09 -28.02 210.89 -28.05Q210.7 -28.1 210.58 -28.36Q210.46 -28.61 210.62 -29.11Q210.92 -30.01 211.58 -30.7Q212.23 -31.4 213.15 -31.8Q214.07 -32.2 215.14 -32.2Q216.29 -32.2 217.02 -31.43Q217.74 -30.67 217.88 -29.09Q217.96 -28.34 218.02 -27.12Q218.08 -25.91 218.14 -24.43Q218.2 -22.95 218.24 -21.38Q218.28 -19.81 218.31 -18.32Q218.33 -16.83 218.35 -15.64L217.72 -15.95Z"/><path fill="#f8f6f5" d="M240.91 -25.77H250.96L251.04 -24.01H240.79ZM242.9 -16.88Q242.9 -16.53 242.65 -16.31Q242.41 -16.1 241.86 -16.1H236.52Q236 -16.1 235.74 -16.31Q235.49 -16.53 235.49 -16.88Q235.49 -17.14 235.63 -17.32Q235.78 -17.49 236.15 -17.68L236.71 -17.9Q237.22 -18.16 237.5 -18.57Q237.78 -18.97 238.11 -20.01L243.55 -36.64Q243.77 -37.38 243.66 -37.72Q243.56 -38.05 242.97 -38.25Q242.49 -38.4 242.3 -38.62Q242.12 -38.83 242.12 -39.14Q242.12 -39.49 242.37 -39.7Q242.63 -39.9 243.17 -39.9H251.47Q252.01 -39.9 252.27 -39.7Q252.52 -39.49 252.52 -39.14Q252.52 -38.81 252.33 -38.61Q252.13 -38.4 251.71 -38.27Q251.25 -38.13 251.16 -37.88Q251.08 -37.62 251.26 -37.04L257.04 -19.62Q257.32 -18.77 257.62 -18.37Q257.93 -17.97 258.49 -17.8Q258.98 -17.61 259.15 -17.41Q259.32 -17.21 259.32 -16.88Q259.32 -16.53 259.07 -16.31Q258.81 -16.1 258.27 -16.1H250.77Q250.24 -16.1 249.99 -16.31Q249.73 -16.53 249.73 -16.88Q249.73 -17.19 249.91 -17.38Q250.09 -17.56 250.46 -17.68L251.43 -17.89Q251.88 -18.02 251.86 -18.33Q251.84 -18.63 251.64 -19.3L245.62 -37.86L246.18 -38.2L240.35 -20.28Q240.13 -19.59 240.13 -19.13Q240.13 -18.68 240.41 -18.4Q240.69 -18.12 241.27 -17.89L242.19 -17.66Q242.53 -17.53 242.71 -17.36Q242.9 -17.19 242.9 -16.88ZM268.06 -40.29V-18.82Q268.06 -18.29 268.2 -18.05Q268.35 -17.8 268.65 -17.7L269.3 -17.53Q269.62 -17.43 269.78 -17.25Q269.93 -17.07 269.93 -16.8Q269.93 -16.47 269.71 -16.29Q269.49 -16.1 268.99 -16.1H262.3Q261.82 -16.1 261.6 -16.29Q261.38 -16.47 261.38 -16.8Q261.38 -17.05 261.53 -17.23Q261.68 -17.41 262.01 -17.53L262.67 -17.7Q262.98 -17.82 263.12 -18.05Q263.27 -18.29 263.27 -18.82V-37.44Q263.27 -37.86 263.14 -38.05Q263.01 -38.23 262.72 -38.29L261.82 -38.35Q261.51 -38.44 261.38 -38.59Q261.24 -38.74 261.24 -38.98Q261.24 -39.25 261.41 -39.42Q261.58 -39.59 262.02 -39.76L265.19 -40.92Q265.87 -41.18 266.26 -41.28Q266.65 -41.38 266.94 -41.38Q267.5 -41.38 267.78 -41.08Q268.06 -40.78 268.06 -40.29ZM287.81 -26.15Q287.81 -25.25 287.3 -24.76Q286.79 -24.28 285.81 -24.28H275.2V-25.57H282.15Q283.02 -25.57 283.02 -26.35Q283.02 -28.6 282.2 -29.76Q281.39 -30.92 280.01 -30.92Q278.96 -30.92 278.14 -30.28Q277.32 -29.63 276.87 -28.43Q276.41 -27.24 276.41 -25.54Q276.41 -22.25 277.95 -20.61Q279.48 -18.96 282.05 -18.96Q283.55 -18.96 284.68 -19.55Q285.81 -20.15 286.44 -21.25Q286.74 -21.59 286.92 -21.71Q287.1 -21.83 287.29 -21.83Q287.56 -21.83 287.68 -21.58Q287.8 -21.34 287.8 -21Q287.73 -19.57 286.78 -18.35Q285.82 -17.14 284.21 -16.41Q282.59 -15.68 280.5 -15.68Q278.04 -15.68 276.13 -16.69Q274.23 -17.7 273.15 -19.53Q272.07 -21.35 272.07 -23.8Q272.07 -26.37 273.1 -28.36Q274.13 -30.35 276.05 -31.47Q277.97 -32.59 280.64 -32.59Q282.92 -32.59 284.52 -31.77Q286.13 -30.94 286.97 -29.49Q287.81 -28.03 287.81 -26.15ZM296.53 -24.82 297.89 -24.09 294.43 -19.47Q293.93 -18.8 294.03 -18.34Q294.12 -17.87 294.8 -17.66L295.34 -17.53Q295.67 -17.43 295.81 -17.26Q295.96 -17.09 295.96 -16.83Q295.96 -16.51 295.71 -16.31Q295.46 -16.12 295.04 -16.12H290.35Q289.94 -16.12 289.69 -16.31Q289.45 -16.51 289.45 -16.83Q289.45 -17.09 289.6 -17.26Q289.75 -17.44 290.16 -17.63Q290.67 -17.82 291.05 -18.09Q291.43 -18.36 291.85 -18.83Q292.27 -19.3 292.86 -20.04ZM297.38 -29.48 300.6 -25.11 300.8 -24.87 305.22 -19.02Q305.77 -18.31 306.08 -18.02Q306.39 -17.73 306.82 -17.58Q307.16 -17.41 307.3 -17.24Q307.45 -17.07 307.45 -16.81Q307.45 -16.49 307.2 -16.3Q306.96 -16.1 306.51 -16.1H299.15Q298.71 -16.1 298.46 -16.3Q298.2 -16.49 298.2 -16.83Q298.2 -17.09 298.34 -17.25Q298.47 -17.41 298.76 -17.48L299.32 -17.61Q299.88 -17.73 299.94 -18.01Q300 -18.29 299.61 -18.8L296.26 -23.43L296.04 -23.68L291.93 -29.38Q291.47 -30.01 291.11 -30.27Q290.75 -30.53 290.3 -30.67Q289.9 -30.81 289.77 -30.99Q289.63 -31.18 289.63 -31.47Q289.63 -31.81 289.88 -32Q290.13 -32.2 290.55 -32.2H297.78Q298.2 -32.2 298.45 -32.01Q298.69 -31.83 298.69 -31.49Q298.69 -31.25 298.58 -31.08Q298.47 -30.91 298.22 -30.79L297.66 -30.62Q297.13 -30.47 297.1 -30.2Q297.06 -29.94 297.38 -29.48ZM300.16 -23.63 298.8 -24.38 302.2 -28.83Q302.71 -29.51 302.61 -29.98Q302.52 -30.45 301.82 -30.65L301.26 -30.79Q300.95 -30.89 300.81 -31.07Q300.67 -31.25 300.67 -31.49Q300.67 -31.83 300.91 -32.01Q301.16 -32.2 301.58 -32.2H306.26Q306.7 -32.2 306.93 -32.01Q307.16 -31.83 307.16 -31.47Q307.16 -31.23 307.01 -31.05Q306.85 -30.87 306.45 -30.69Q305.7 -30.41 305.17 -29.9Q304.64 -29.39 303.76 -28.27ZM319.42 -18.26V-18.62L319.09 -18.68V-28.83Q319.09 -30.02 318.49 -30.68Q317.89 -31.33 316.78 -31.33Q315.78 -31.33 315.23 -30.91Q314.69 -30.48 314.69 -29.85V-28.36Q314.69 -27.34 314.01 -26.78Q313.33 -26.23 312.09 -26.23Q311.04 -26.23 310.49 -26.73Q309.95 -27.24 309.95 -28.1Q309.95 -29.17 310.83 -30.2Q311.72 -31.23 313.43 -31.9Q315.15 -32.57 317.67 -32.57Q320.79 -32.57 322.32 -31.31Q323.84 -30.04 323.84 -27.88V-19.04Q323.84 -18.57 324.03 -18.33Q324.23 -18.09 324.58 -18.09Q324.96 -18.09 325.15 -18.27Q325.33 -18.45 325.47 -18.63Q325.55 -18.75 325.66 -18.83Q325.76 -18.91 325.91 -18.91Q326.11 -18.91 326.22 -18.75Q326.32 -18.6 326.32 -18.34Q326.32 -17.77 325.92 -17.15Q325.52 -16.54 324.73 -16.11Q323.94 -15.68 322.75 -15.68Q321.24 -15.68 320.33 -16.36Q319.42 -17.05 319.42 -18.26ZM309.23 -19.65Q309.23 -21.78 311.13 -23.09Q313.02 -24.4 316.42 -24.4Q317.53 -24.4 318.42 -24.21Q319.31 -24.02 319.96 -23.7L319.59 -22.61Q319.01 -22.88 318.41 -23.04Q317.8 -23.19 317.1 -23.19Q315.69 -23.19 314.9 -22.47Q314.11 -21.74 314.11 -20.47Q314.11 -19.19 314.78 -18.51Q315.46 -17.83 316.53 -17.83Q317.44 -17.83 318.29 -18.25Q319.13 -18.67 319.71 -19.42L320.08 -18.45Q319.14 -17.12 317.57 -16.4Q316 -15.68 314.23 -15.68Q312 -15.68 310.62 -16.78Q309.23 -17.89 309.23 -19.65Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<div class="tray"><aside class="drawer" id="drawer" aria-label="Your basket" aria-hidden="true">
+  <header><h2>Your basket</h2><button class="arrow" id="basket-close" type="button" aria-label="Close the basket"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum">
+    <p class="free" id="free">Free delivery on orders over £50</p>
+    <p><span>Subtotal</span><b id="subtotal">£0</b></p>
+    <button class="btn" id="checkout" type="button">Checkout</button>
+    <p class="note" id="note">Our online shop opens soon. Until then, call the studio on 020 7946 0458 and we'll post your order.</p>
+  </div>
+</aside></div>
+<!--SCRIPT-->
